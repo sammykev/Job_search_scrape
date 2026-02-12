@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Scraper — Search the Internet</title>
+  <meta name="description" content="Search for any job title and scrape the entire internet for results." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- ── Background decoration ──────────────────── -->
+  <div class="bg-glow bg-glow--1"></div>
+  <div class="bg-glow bg-glow--2"></div>
+  <div class="bg-glow bg-glow--3"></div>
+
+  <!-- ── Header ─────────────────────────────────── -->
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__brand">
+        <span class="header__icon">🔎</span>
+        <div>
+          <h1 class="header__title">Job Scraper</h1>
+          <p class="header__subtitle">Search the Internet</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Hero search section ────────────────────── -->
+  <section class="hero" id="heroSection">
+    <h2 class="hero__heading">Search for any job, anywhere.</h2>
+    <p class="hero__desc">Type a job title and we'll scrape the internet for matching postings.</p>
+    <form class="hero__form" id="searchForm" autocomplete="off">
+      <div class="hero__input-wrap">
+        <svg class="hero__input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input type="text" id="searchInput" class="hero__input"
+          placeholder="e.g. Frontend Developer, Data Analyst, Product Manager…" required />
+      </div>
+      <button type="submit" class="btn btn--primary btn--lg" id="searchBtn">
+        <span>Search</span>
+      </button>
+    </form>
+    <div class="hero__suggestions">
+      <span class="hero__suggestions-label">Try:</span>
+      <button type="button" class="hero__tag" data-query="Frontend Developer">Frontend Developer</button>
+      <button type="button" class="hero__tag" data-query="Data Analyst">Data Analyst</button>
+      <button type="button" class="hero__tag" data-query="Product Manager">Product Manager</button>
+      <button type="button" class="hero__tag" data-query="DevOps Engineer">DevOps Engineer</button>
+      <button type="button" class="hero__tag" data-query="UX Designer">UX Designer</button>
+    </div>
+  </section>
+
+  <!-- ── Results area (hidden until search) ─────── -->
+  <div id="resultsArea" class="results-area hidden">
+
+    <!-- Controls bar -->
+    <section class="controls">
+      <div class="controls__inner">
+        <div class="results-header">
+          <h2 class="results-header__title" id="resultsTitle">Results</h2>
+          <div class="results-header__actions">
+            <button class="btn btn--outline btn--sm" id="newSearchBtn">← New Search</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="search-box">
+            <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="filterInput" class="search-box__input" placeholder="Filter these results…"
+              autocomplete="off" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats row -->
+    <section class="stats" id="statsRow">
+      <div class="stats__inner">
+        <div class="stat" id="statTotal">
+          <span class="stat__value">—</span>
+          <span class="stat__label">Results</span>
+        </div>
+        <div class="stat" id="statSites">
+          <span class="stat__value">—</span>
+          <span class="stat__label">Sites</span>
+        </div>
+        <div class="stat" id="statCached">
+          <span class="stat__value">—</span>
+          <span class="stat__label">Status</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Job cards grid -->
+    <main class="main">
+      <div class="grid" id="jobGrid"></div>
+
+      <!-- Empty state -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-state__icon">📭</div>
+        <h2 class="empty-state__title">No results found</h2>
+        <p class="empty-state__text">Try a different search term.</p>
+      </div>
+
+      <!-- Error state -->
+      <div class="error-state hidden" id="errorState">
+        <div class="error-state__icon">⚠️</div>
+        <h2 class="error-state__title">Something went wrong</h2>
+        <p class="error-state__text" id="errorText">Could not fetch results.</p>
+        <button class="btn btn--primary" id="retryBtn">Retry</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────────── -->
+  <footer class="footer">
+    <p>Built with ❤️ — Results scraped from the open web</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
